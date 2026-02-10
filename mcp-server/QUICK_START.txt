@@ -1,0 +1,159 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         BTC Trader Realtime - Quick Start Guide                            ║
+║         Real-Time BTC Analysis with ModelScope API                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📋 REQUIREMENT: ModelScope API Key
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Get your API key from: https://modelscope.cn/
+Then set it in your shell:
+
+  export MODELSCOPE_API_KEY="your-modelscope-api-key"
+
+
+🚀 FASTEST WAY TO RUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option 1: Use the startup script (recommended)
+  cd /home/siyuan/tradecat/mcp-server
+  export MODELSCOPE_API_KEY="your-key"
+  ./run_btc_realtime.sh
+
+Option 2: Direct Python execution
+  ./btc_trader_realtime.py
+
+Option 3: With custom MCP server
+  MCP_BASE_URL="http://your-host:3001" \
+  MCP_API_KEY="your-key" \
+  MODELSCOPE_API_KEY="your-modelscope-key" \
+  ./btc_trader_realtime.py
+
+
+📊 WHAT THE SCRIPT DOES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Fetches 180 bars of 15m BTC/USDT K-line data from MCP server
+2. Gets technical indicators: MACD, RSI, KDJ, Bollinger Bands
+3. Calls ModelScope API with EXPLICIT current price ($69,000)
+4. Prevents AI from hallucinating outdated crypto prices
+5. Saves analysis to timestamped markdown file
+
+Expected execution time: 10-30 seconds
+
+
+🔍 CURRENT PRICE CONTEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The script uses MULTIPLE layers to ensure AI uses real-time data:
+
+✓ System Prompt: "CRITICAL: You are analyzing REAL-TIME market data"
+✓ Price Reminders: "Do NOT hallucinate outdated prices"
+✓ Actual Price: Shows current price from MCP server
+✓ Reference Price: Provides $69,000 as market context
+
+This prevents the AI from making up old BTC prices from training data.
+
+
+📈 OUTPUT FILE LOCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Files are saved in: /home/siyuan/tradecat/mcp-server/
+
+Format: btc_realtime_analysis_YYYYMMDD_HHMMSS.md
+
+View latest:
+  ls -lt btc_realtime_analysis_*.md | head -1
+  
+View contents:
+  cat btc_realtime_analysis_*.md | head -20
+
+
+⚙️  CUSTOMIZATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Update current BTC price:
+  Edit line 85 in btc_trader_realtime.py:
+    self.current_btc_price = 69000  # Change this number
+
+Change AI model:
+  Edit line 210 in btc_trader_realtime.py:
+    "model": "qwen-max"  # Try: qwen-1.5-7b-chat, etc.
+
+Add more indicators:
+  Edit line 63 in btc_trader_realtime.py:
+    "indicators": ["MACD", "RSI", "KDJ", "BOLL"]  # Add more here
+
+
+🆘 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Error: MODELSCOPE_API_KEY not set
+  → export MODELSCOPE_API_KEY="your-key-here"
+
+Error: Connection refused (MCP server)
+  → Make sure MCP server is running on port 3001
+  → Or set MCP_BASE_URL to your server's URL
+
+Error: ModelScope API returns 401
+  → Check that your API key is correct and active
+  → Visit https://modelscope.cn/ to verify
+
+Error: Timeout
+  → Check network connectivity
+  → Verify ModelScope API is accessible
+  → Increase timeout if needed
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full README:
+  cat BTC_TRADER_REALTIME_README.md
+
+Implementation Summary:
+  cat REALTIME_SCRIPT_SUMMARY.md
+
+Main Script:
+  cat btc_trader_realtime.py
+
+
+🎯 KEY FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+btc_trader_realtime.py          - Main analyzer (executable)
+run_btc_realtime.sh             - Startup script with checks (executable)
+BTC_TRADER_REALTIME_README.md   - Complete documentation
+REALTIME_SCRIPT_SUMMARY.md      - Implementation overview
+QUICK_START.txt                 - This file
+
+
+✅ VERIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check that Python can parse the script:
+  python3 -m py_compile btc_trader_realtime.py
+  
+Check that dependencies are available:
+  python3 -c "import requests; print('✓ requests module OK')"
+
+Check that script is executable:
+  file btc_trader_realtime.py | grep -i executable
+
+
+🎓 LEARNING RESOURCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Start here:     run_btc_realtime.sh
+2. Read code:      btc_trader_realtime.py
+3. Full docs:      BTC_TRADER_REALTIME_README.md
+4. Deep dive:      REALTIME_SCRIPT_SUMMARY.md
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ready to run? Set your API key and execute:
+
+  export MODELSCOPE_API_KEY="your-key"
+  ./run_btc_realtime.sh
+
+Have fun! 🚀
